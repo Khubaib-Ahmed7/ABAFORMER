@@ -1,0 +1,17 @@
+\begin{table}[t]\centering\small
+\caption{Main comparison, P1 (user-level folds), session level, mean $\pm$ std over folds $\times$ seeds.}
+\begin{tabular}{lccccc}
+\toprule
+Model & accuracy & balanced accuracy & macro f1 & kappa & auc macro ovr \\
+\midrule
+Majority class & 0.676 $\pm$ 0.018 & 0.333 $\pm$ 0.000 & 0.269 $\pm$ 0.004 & 0.000 $\pm$ 0.000 & 0.500 $\pm$ 0.000 \\
+Random forest (handcrafted) & 0.774 $\pm$ 0.010 & 0.531 $\pm$ 0.032 & 0.532 $\pm$ 0.028 & 0.395 $\pm$ 0.060 & 0.906 $\pm$ 0.033 \\
+XGBoost (handcrafted) & 0.800 $\pm$ 0.008 & 0.587 $\pm$ 0.033 & 0.574 $\pm$ 0.023 & 0.489 $\pm$ 0.051 & 0.909 $\pm$ 0.022 \\
+3-layer LSTM (ALATT-style) & 0.803 $\pm$ 0.015 & 0.599 $\pm$ 0.047 & 0.590 $\pm$ 0.040 & 0.501 $\pm$ 0.070 & 0.896 $\pm$ 0.026 \\
+TCN & 0.817 $\pm$ 0.011 & 0.624 $\pm$ 0.037 & 0.626 $\pm$ 0.033 & 0.543 $\pm$ 0.052 & 0.912 $\pm$ 0.019 \\
+ABAFormer v1 (early concat) & 0.814 $\pm$ 0.012 & 0.621 $\pm$ 0.035 & 0.616 $\pm$ 0.036 & 0.536 $\pm$ 0.050 & 0.911 $\pm$ 0.022 \\
+ABAFormer v1, capacity-matched & 0.813 $\pm$ 0.013 & 0.617 $\pm$ 0.038 & 0.613 $\pm$ 0.033 & 0.531 $\pm$ 0.055 & 0.915 $\pm$ 0.018 \\
+ABAFormer (cross-stream fusion) & 0.823 $\pm$ 0.012 & 0.637 $\pm$ 0.025 & 0.634 $\pm$ 0.023 & 0.561 $\pm$ 0.041 & 0.934 $\pm$ 0.023 \\
+\bottomrule
+\end{tabular}
+\end{table}

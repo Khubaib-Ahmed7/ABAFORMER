@@ -1,0 +1,9 @@
+# ABAFormer v1 exactly as described in the manuscript (Sec. 4-5, Alg. 1) and as implemented in the
+# commented-out training loop of notebooks/autism_final.ipynb (cell 37), which produced the saved figures.
+name: v1paper
+window: {T: 100, stride: 100, max_nan: 15, modalities: [eye, head, skel], use_task_interval: false}
+model: {name: v1, d_model: 128, nhead: 8, num_layers: 3, dim_feedforward: 256, dropout: 0.1,
+        num_classes: 3, pool: mean, head: mlp}
+train: {optimizer: adamw, lr: 1.0e-4, weight_decay: 1.0e-4, scheduler: plateau, plateau_factor: 0.5,
+        plateau_patience: 5, epochs: 50, batch_size: 64, select_metric: val_acc, loss: ce,
+        early_stop_patience: null}

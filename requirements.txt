@@ -1,0 +1,17 @@
+# Versions used for the results in the paper (Windows 11, Python 3.10.11, NVIDIA RTX 5060 Ti, CUDA 12.8).
+# Install PyTorch for your platform first (CUDA, Apple MPS or CPU, see https://pytorch.org), then:
+#     pip install -r requirements.txt
+torch==2.11.0
+numpy==2.2.6
+pandas==2.3.3
+pyarrow==24.0.0
+scikit-learn==1.7.2
+scipy==1.15.3
+xgboost==3.2.0
+statsmodels==0.15.0
+matplotlib==3.10.9
+seaborn==0.13.2
+PyYAML==6.0.3
+orjson==3.13.0
+psutil==7.2.2
+pytest

@@ -1,0 +1,9 @@
+# E3 (trimmed 2026-12-11): new model is the proposed method, so the v1 modality table is withdrawn and the v1
+# native/zero-padded controls are not needed. Leave-one-stream-out retraining of the new model on P1 (5 folds);
+# absent stream = [MISSING] tokens -> identical architecture, capacity and input size for every subset.
+# Single-stream subsets are covered by test-time stream removal (eval_stream_removal.py).
+name: e3_modality
+runs:
+  - {model: abaformer, name: mod_EH, protocols: [P1], overrides: {model: {active_streams: [eye,head]}}}
+  - {model: abaformer, name: mod_ES, protocols: [P1], overrides: {model: {active_streams: [eye,skel]}}}
+  - {model: abaformer, name: mod_HS, protocols: [P1], overrides: {model: {active_streams: [head,skel]}}}

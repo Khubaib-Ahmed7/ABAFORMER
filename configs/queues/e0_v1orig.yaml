@@ -1,0 +1,8 @@
+# Single-split comparison on the exact v1 splits (paper-comparable rows).
+# P0-session-v1orig = authors' dataset_split.json (seed 42); P0-user-v1nb = v1 notebook user lists.
+name: e0_v1orig
+runs:
+  - {model: abaformer, protocols: [P0-session-v1orig, P0-user-v1nb], seeds: [0]}
+  - {model: v1, base: v1_paper, name: v1paper, protocols: [P0-session-v1orig], seeds: [0]}
+  - {model: v1,     protocols: [P0-session-v1orig, P0-user-v1nb], seeds: [0]}
+  - {model: v1cap,  protocols: [P0-session-v1orig, P0-user-v1nb], seeds: [0]}

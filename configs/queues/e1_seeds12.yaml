@@ -1,0 +1,6 @@
+# Phase 3 E1 extra seeds (1, 2): new model, v1 and capacity-matched v1, P1 and P2.
+name: e1_seeds12
+runs:
+  - {model: abaformer, protocols: [P1, P2], seeds: [1, 2]}
+  - {model: v1,        protocols: [P1, P2], seeds: [1, 2]}
+  - {model: v1cap,     protocols: [P1, P2], seeds: [1, 2]}

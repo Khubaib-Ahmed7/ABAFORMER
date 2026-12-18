@@ -1,0 +1,11 @@
+# Phase 3 E4: window length x stride, new ABAFormer, P1 folds 0-2. T chosen on VALIDATION macro-F1.
+# (T=100/stride=100 is the E1 main run.)
+name: e4_window
+runs:
+  - {model: abaformer, name: win_T50_s50,    protocols: [P1-f0, P1-f1, P1-f2], overrides: {window: {T: 50,  stride: 50}}}
+  - {model: abaformer, name: win_T50_s25,    protocols: [P1-f0, P1-f1, P1-f2], overrides: {window: {T: 50,  stride: 25}}}
+  - {model: abaformer, name: win_T100_s50,   protocols: [P1-f0, P1-f1, P1-f2], overrides: {window: {T: 100, stride: 50}}}
+  - {model: abaformer, name: win_T150_s150,  protocols: [P1-f0, P1-f1, P1-f2], overrides: {window: {T: 150, stride: 150}}}
+  - {model: abaformer, name: win_T150_s75,   protocols: [P1-f0, P1-f1, P1-f2], overrides: {window: {T: 150, stride: 75}}}
+  - {model: abaformer, name: win_T200_s200,  protocols: [P1-f0, P1-f1, P1-f2], overrides: {window: {T: 200, stride: 200}}}
+  - {model: abaformer, name: win_T200_s100,  protocols: [P1-f0, P1-f1, P1-f2], overrides: {window: {T: 200, stride: 100}}}

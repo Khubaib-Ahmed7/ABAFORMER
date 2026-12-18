@@ -1,0 +1,2 @@
+name: rf
+model: {name: rf, n_estimators: 300, max_depth: 24, min_samples_leaf_grid: [5, 20]}

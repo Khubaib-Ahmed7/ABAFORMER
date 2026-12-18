@@ -1,0 +1,6 @@
+# Phase 3 E1 CPU baselines (run with a CPU-only worker).
+name: e1_classical
+runs:
+  - {model: majority, protocols: [P1, P2], seeds: [0]}
+  - {model: rf,       protocols: [P1, P2], seeds: [0]}
+  - {model: xgb,      protocols: [P1, P2], seeds: [0]}

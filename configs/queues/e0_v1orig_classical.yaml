@@ -1,0 +1,5 @@
+name: e0_v1orig_classical
+runs:
+  - {model: majority, protocols: [P0-session-v1orig, P0-user-v1nb], seeds: [0]}
+  - {model: xgb,      protocols: [P0-session-v1orig, P0-user-v1nb], seeds: [0]}
+  - {model: rf,       protocols: [P0-session-v1orig, P0-user-v1nb], seeds: [0]}

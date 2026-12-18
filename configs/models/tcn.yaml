@@ -1,0 +1,2 @@
+name: tcn
+model: {name: tcn, channels: 96, kernel: 5, dilations: [1, 2, 4, 8], dropout: 0.1, num_classes: 3}

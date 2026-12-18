@@ -1,0 +1,12 @@
+# Phase 3 E2: architecture ablation on P1 (primary protocol), seed 0. (a) = v1 and (e) = full model come from E1.
+name: e2_ablation
+runs:
+  - {model: abaformer, name: abl_b_latecat,     protocols: [P1], overrides: {model: {fusion: none, pooling: mean}}}
+  - {model: abaformer, name: abl_c_mult,        protocols: [P1], overrides: {model: {fusion: mult, pooling: mean}}}
+  - {model: abaformer, name: abl_d_bottleneck,  protocols: [P1], overrides: {model: {pooling: mean}}}
+  - {model: abaformer, name: abl_f_nomoddrop,   protocols: [P1], overrides: {model: {modality_dropout: 0.0, joint_eyehead_dropout: 0.0}}}
+  - {model: abaformer, name: abl_g_linearskel,  protocols: [P1], overrides: {model: {skel_encoder: linear}}}
+  - {model: abaformer, name: abl_h_nocoupling,  protocols: [P1], overrides: {model: {coupling: false}}}
+  - {model: abaformer, name: abl_B1,            protocols: [P1-f0, P1-f1, P1-f2], overrides: {model: {n_bottleneck: 1}}}
+  - {model: abaformer, name: abl_B2,            protocols: [P1-f0, P1-f1, P1-f2], overrides: {model: {n_bottleneck: 2}}}
+  - {model: abaformer, name: abl_B8,            protocols: [P1-f0, P1-f1, P1-f2], overrides: {model: {n_bottleneck: 8}}}

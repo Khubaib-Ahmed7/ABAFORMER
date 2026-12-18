@@ -1,0 +1,2 @@
+name: v1
+model: {name: v1, d_model: 128, nhead: 8, num_layers: 3, dim_feedforward: 256, dropout: 0.1, num_classes: 3, pool: mean, head: mlp}

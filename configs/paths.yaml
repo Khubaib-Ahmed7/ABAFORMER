@@ -1,0 +1,5 @@
+# Machine-specific paths. Edit data_root, or set the environment variables
+# ABAFORMER_DATA_ROOT / ABAFORMER_CACHE_DIR / ABAFORMER_RESULTS_DIR instead.
+data_root: /path/to/DREAMdataset   # folder that contains 'User 3/', 'User 4/', ...
+cache_dir: ../cache                # relative to this configs/ folder
+results_dir: ../results

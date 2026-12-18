@@ -1,0 +1,7 @@
+# Phase 3 E5: imbalance handling, v1 architecture on all P1 folds (fold 0 = the Phase 1 loss pilot).
+name: e5_imbalance
+runs:
+  - {model: v1, name: pilotloss_ce,         protocols: [P1], overrides: {train: {loss: ce}}}
+  - {model: v1, name: pilotloss_ce_invsqrt, protocols: [P1], overrides: {train: {loss: ce_invsqrt}}}
+  - {model: v1, name: pilotloss_logit_adj,  protocols: [P1], overrides: {train: {loss: logit_adj}}}
+  - {model: v1, name: pilotloss_focal,      protocols: [P1], overrides: {train: {loss: focal}}}

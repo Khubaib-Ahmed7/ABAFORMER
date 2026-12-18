@@ -1,0 +1,8 @@
+# Phase 3 E1: main comparison under the identical pipeline, seed 0, P1 (primary) and P2 (secondary), 5 folds each.
+name: e1_main_seed0
+runs:
+  - {model: abaformer, protocols: [P1, P2], seeds: [0]}
+  - {model: v1,        protocols: [P1, P2], seeds: [0]}
+  - {model: v1cap,     protocols: [P1, P2], seeds: [0]}
+  - {model: lstm3,     protocols: [P1, P2], seeds: [0]}
+  - {model: tcn,       protocols: [P1, P2], seeds: [0]}

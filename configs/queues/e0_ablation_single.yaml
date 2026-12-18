@@ -1,0 +1,23 @@
+# Ablations on the paper's single splits (user split first = best accuracy, then the authors' session split).
+# Architecture variants (b,c,d,f,g,h) + leave-one-stream-out retraining (absent stream = [MISSING] tokens;
+# coupling is present only when both eye and head are, so "no eye"/"no head" also remove coupling).
+name: e0_ablation_single
+runs:
+  - {model: abaformer, name: abl_b_latecat,    protocols: [P0-user-v1nb], overrides: {model: {fusion: none, pooling: mean}}}
+  - {model: abaformer, name: abl_c_mult,       protocols: [P0-user-v1nb], overrides: {model: {fusion: mult, pooling: mean}}}
+  - {model: abaformer, name: abl_d_bottleneck, protocols: [P0-user-v1nb], overrides: {model: {pooling: mean}}}
+  - {model: abaformer, name: abl_f_nomoddrop,  protocols: [P0-user-v1nb], overrides: {model: {modality_dropout: 0.0, joint_eyehead_dropout: 0.0}}}
+  - {model: abaformer, name: abl_g_linearskel, protocols: [P0-user-v1nb], overrides: {model: {skel_encoder: linear}}}
+  - {model: abaformer, name: abl_h_nocoupling, protocols: [P0-user-v1nb], overrides: {model: {coupling: false}}}
+  - {model: abaformer, name: mod_HS,           protocols: [P0-user-v1nb], overrides: {model: {active_streams: [head, skel]}}}
+  - {model: abaformer, name: mod_ES,           protocols: [P0-user-v1nb], overrides: {model: {active_streams: [eye, skel]}}}
+  - {model: abaformer, name: mod_EH,           protocols: [P0-user-v1nb], overrides: {model: {active_streams: [eye, head]}}}
+  - {model: abaformer, name: abl_b_latecat,    protocols: [P0-session-v1orig], overrides: {model: {fusion: none, pooling: mean}}}
+  - {model: abaformer, name: abl_c_mult,       protocols: [P0-session-v1orig], overrides: {model: {fusion: mult, pooling: mean}}}
+  - {model: abaformer, name: abl_d_bottleneck, protocols: [P0-session-v1orig], overrides: {model: {pooling: mean}}}
+  - {model: abaformer, name: abl_f_nomoddrop,  protocols: [P0-session-v1orig], overrides: {model: {modality_dropout: 0.0, joint_eyehead_dropout: 0.0}}}
+  - {model: abaformer, name: abl_g_linearskel, protocols: [P0-session-v1orig], overrides: {model: {skel_encoder: linear}}}
+  - {model: abaformer, name: abl_h_nocoupling, protocols: [P0-session-v1orig], overrides: {model: {coupling: false}}}
+  - {model: abaformer, name: mod_HS,           protocols: [P0-session-v1orig], overrides: {model: {active_streams: [head, skel]}}}
+  - {model: abaformer, name: mod_ES,           protocols: [P0-session-v1orig], overrides: {model: {active_streams: [eye, skel]}}}
+  - {model: abaformer, name: mod_EH,           protocols: [P0-session-v1orig], overrides: {model: {active_streams: [eye, head]}}}

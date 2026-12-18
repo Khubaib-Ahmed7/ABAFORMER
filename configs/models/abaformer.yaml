@@ -1,0 +1,7 @@
+# Revision ABAFormer: stream tokenizers -> intra-stream encoders -> bottleneck cross-stream fusion -> gated pooling.
+# d_model 64 keeps the full model at 579k params (1.41x v1's 410,627); d=128 would be ~2.1M (5x v1).
+name: abaformer
+model: {name: abaformer, d_model: 64, nhead: 4, dim_feedforward: 128, dropout: 0.1, num_classes: 3,
+        n_intra: 2, n_fusion: 2, n_bottleneck: 4, fusion: bottleneck, pooling: gated, coupling: true,
+        skel_encoder: gcn, skel_velocity: true, gcn_hidden: 64, modality_dropout: 0.15,
+        joint_eyehead_dropout: 0.05, head_hidden: 64}

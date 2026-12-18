@@ -1,0 +1,24 @@
+# Identical pipeline for every revision model (ABAFormer v1/v2 and all baselines).
+# Model sections are merged on top of this (configs/models/*.yaml); selection always on val macro-F1.
+window:
+  T: 100                 # ~4.0 s at 24.96 fps (justified by the E4 sweep)
+  stride: 100
+  max_nan: null          # v1's "<=15 NaN over 36x100 values" rule replaced by ...
+  min_valid_frac: 0.5    # ... keep a window if >=50% of frames have at least one fully observed stream
+  modalities: [eye, head, skel]
+  use_task_interval: true   # only frames inside the labelled [task.start, task.end] interval
+normalizer: zscore       # NaN-aware train-only mean/std, NaN -> 0 afterwards; missingness -> stream mask
+velocity: false
+train:
+  optimizer: adamw
+  lr: 3.0e-4
+  weight_decay: 1.0e-2
+  scheduler: plateau
+  plateau_factor: 0.5
+  plateau_patience: 3
+  epochs: 40
+  early_stop_patience: 8
+  batch_size: 64
+  grad_clip: 1.0
+  select_metric: val_macro_f1
+  loss: ce_invsqrt       # chosen on validation among ce / ce_invsqrt / logit_adj / focal (E5 pilot)

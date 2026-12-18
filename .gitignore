@@ -1,0 +1,25 @@
+# Data are not part of this repository (see data/README.md)
+DREAMdataset*/
+demo_data/
+demo_run/
+# Frame cache, rebuilt per machine with scripts/build_cache.py
+cache/
+# Training runs (large; archived separately) and machine-local state
+results/runs/
+results/queue*.log
+results/queue.lock
+*.pt
+*.pth
+*.ckpt
+# Python and editors
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+.DS_Store
+.vscode/
+.idea/
+*.tmp

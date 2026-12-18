@@ -1,0 +1,7 @@
+# Phase 1: pick the imbalance loss on VALIDATION macro-F1 (v1 architecture, P1 fold 0).
+name: phase1_loss_pilot
+runs:
+  - {model: v1, name: pilotloss_ce,         protocols: [P1-f0], overrides: {train: {loss: ce}}}
+  - {model: v1, name: pilotloss_ce_invsqrt, protocols: [P1-f0], overrides: {train: {loss: ce_invsqrt}}}
+  - {model: v1, name: pilotloss_logit_adj,  protocols: [P1-f0], overrides: {train: {loss: logit_adj}}}
+  - {model: v1, name: pilotloss_focal,      protocols: [P1-f0], overrides: {train: {loss: focal}}}

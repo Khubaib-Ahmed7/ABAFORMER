@@ -1,0 +1,3 @@
+# ALATT-style recurrent baseline [27]: 3-layer LSTM, classifier on final hidden state
+name: lstm3
+model: {name: lstm, hidden: 128, num_layers: 3, dropout: 0.1, num_classes: 3}

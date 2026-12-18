@@ -1,0 +1,10 @@
+# conda env create -f environment.yml && conda activate abaformer
+# For a GPU, install the CUDA build of PyTorch afterwards as described on https://pytorch.org
+name: abaformer
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pip
+  - pip:
+      - -r requirements.txt

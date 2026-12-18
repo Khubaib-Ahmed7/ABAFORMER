@@ -1,0 +1,2 @@
+name: xgb
+model: {name: xgb, n_estimators: 1000, max_depth: 6, lr: 0.1}
