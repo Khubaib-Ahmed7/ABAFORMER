@@ -10,6 +10,12 @@ and the streams exchange information through shared bottleneck tokens before a m
 The repository also contains all baselines, the cross-validation and statistics code, the frozen data splits
 and the result tables of the paper.
 
+![ABAFormer architecture](results/figures/architecture.png)
+
+*ABAFormer architecture: per-stream tokenizers and intra-stream Transformers for eye gaze, head pose, skeleton and
+gaze-head coupling, bottleneck-token fusion, attention pooling, a modality gate and the MLP classifier
+(TT, JA, IM). Regenerate with `python scripts/architecture_diagram.py`.*
+
 This is research code. It recognizes therapy tasks in recorded sessions and is not a diagnostic tool.
 
 ## Contents
